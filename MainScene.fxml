@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/XML/XMLDocument.xml to edit this template
+-->
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+<AnchorPane fx:id="rootPane" prefHeight="650.0" prefWidth="500.0" xmlns="http://javafx.com" xmlns:fx="http://javafx.com" fx:controller="JFXAssignment1.jopApplication">
+   <children>
+      <MenuBar prefWidth="500.0" AnchorPane.topAnchor="0.0">
+        <menus>
+          <Menu text="File"><items><MenuItem onAction="#exitApp" text="Exit" /></items></Menu>
+          <Menu text="Appearance">
+            <items>
+               <Menu text="Font Family"><items><MenuItem onAction="#setFontArial" text="Arial" /><MenuItem onAction="#setFontSerif" text="Serif" /></items></Menu>
+               <Menu text="Font Size"><items><MenuItem onAction="#setSize16" text="16px" /></items></Menu>
+               <Menu text="Font Style"><items><MenuItem onAction="#setStyleBold" text="Bold" /></items></Menu>
+            </items>
+          </Menu>
+          <Menu text="Help"><items><MenuItem onAction="#showAbout" text="About" /></items></Menu>
+        </menus>
+      </MenuBar>
+      <VBox layoutX="30.0" layoutY="50.0" prefWidth="440.0" spacing="10.0">
+         <children>
+            <TextField fx:id="textName" promptText="your Name" />
+            <TextField fx:id="textAddress" promptText="your Address" />
+            <TextField fx:id="textPhone" promptText="your Phone" />
+            <HBox spacing="15.0" alignment="CENTER_LEFT">
+   <children>
+      <Label text="Social Status:" style="-fx-font-weight: bold;" />
+      <!-- تعريف أزرار الحالة وربطها بنفس الـ ToggleGroup -->
+      <RadioButton fx:id="Single" text="Single" selected="true">
+         <toggleGroup>
+            <ToggleGroup fx:id="socialStatusGroup" />
+         </toggleGroup>
+      </RadioButton>
+      <RadioButton fx:id="Married" text="Married" toggleGroup="$socialStatusGroup" />
+      <RadioButton fx:id="Divorced" text="Divorced" toggleGroup="$socialStatusGroup" />
+   </children>
+</HBox>
+            <DatePicker fx:id="Birthdate" prefWidth="440.0" promptText="Birth Date" />
+            <HBox alignment="CENTER" spacing="10.0">
+               <children>
+                  <ListView fx:id="Available" prefHeight="100.0" prefWidth="180.0" />
+                  <VBox alignment="CENTER" spacing="5.0">
+                     <children>
+                        <Button onAction="#addSkill" text="&gt;&gt;" />
+                        <Button onAction="#removeSkill" text="&lt;&lt;" />
+                     </children>
+                  </VBox>
+                  <ListView fx:id="Selected" prefHeight="100.0" prefWidth="180.0" />
+               </children>
+            </HBox>
+            <TextArea fx:id="CoverLetter" prefHeight="80.0" promptText="Cover Letter" />
+            <Slider fx:id="sliderFont" max="30.0" min="10.0" value="12.0" />
+            <HBox spacing="20.0">
+               <children>
+                  <ColorPicker fx:id="Background" onAction="#changeBgColor" />
+                  <Button onAction="#uploadImage" text="Upload Image" />
+                  <ImageView fx:id="img" fitHeight="80.0" fitWidth="80.0" pickOnBounds="true" preserveRatio="true" />
+               </children>
+            </HBox>
+            <Button onAction="#saveAll" prefWidth="440.0" style="-fx-background-color: #27ae60; -fx-text-fill: white;" text="Save Application" />
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>
